@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.local
+
+# browser cloud runtime artifacts
+.profiles/
+.files/
+test-output/
+
+# typescript build
+*.js
+*.d.ts
+*.js.map
+
+# OS
+.DS_Store
+Thumbs.db
