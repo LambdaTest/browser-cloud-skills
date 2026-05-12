@@ -1,4 +1,4 @@
-# browser-cloud — TestMu AI (Formerly LambdaTest)
+# browser-cloud — TestMu AI (Formerly LambdaTest)
 
 > **TestMu AI Browser Cloud** — agent skill. Give any AI agent a real browser. No local Chrome. No infrastructure. Just agents that can actually use the web.
 
