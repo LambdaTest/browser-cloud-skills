@@ -1,10 +1,11 @@
-# browser-cloud
+# browser-cloud — TestMu AI (Formerly LambdaTest)
 
 > **TestMu AI Browser Cloud** — agent skill. Give any AI agent a real browser. No local Chrome. No infrastructure. Just agents that can actually use the web.
 
 This repo contains a ready-to-use **agent skill** for [TestMu AI Browser Cloud](https://testmuai.com/browser-cloud) — a cloud browser infrastructure built for AI agents. Drop the skill into Claude, Cursor, or any LLM tool that supports custom skills/instructions, and your agent will write production-grade browser automation code on demand.
 
 ---
+
 
 ## What This Is
 
@@ -19,9 +20,10 @@ The skill is **agent-agnostic** — it works with any LLM or agent framework, no
 
 ---
 
+
 ## Install the skill
 
-Install **browser-cloud** from the [LambdaTest browser-cloud-skills](https://github.com/LambdaTest/browser-cloud-skills) repo with the Skills CLI:
+Install **browser-cloud** from the [TestMu AI browser-cloud-skills](https://github.com/LambdaTest/browser-cloud-skills) repo with the Skills CLI:
 
 ```bash
 npx skills add https://github.com/LambdaTest/browser-cloud-skills --skill browser-cloud
@@ -30,6 +32,7 @@ npx skills add https://github.com/LambdaTest/browser-cloud-skills --skill browse
 Requires Node.js and network access. After it finishes, your environment should pick up the skill where supported; you can still open `SKILL.md` manually if your tool does not integrate with the CLI.
 
 ---
+
 
 ## Quick Start
 
@@ -77,6 +80,7 @@ The agent reads the skill, picks the right pattern, and writes complete, runnabl
 
 ---
 
+
 ## Repo Structure
 
 ```
@@ -105,6 +109,7 @@ The agent reads the skill, picks the right pattern, and writes complete, runnabl
 ```
 
 ---
+
 
 ## Examples
 
@@ -155,6 +160,7 @@ const results = await parallelResearch([
 
 ---
 
+
 ## Supported Frameworks
 
 | Framework | Language | Status | Reference |
@@ -167,6 +173,7 @@ const results = await parallelResearch([
 | Custom agent loop | Any | Drop-in function | Any file in `browser-cloud/examples/` |
 
 ---
+
 
 ## Supported Capabilities
 
@@ -184,6 +191,7 @@ const results = await parallelResearch([
 
 ---
 
+
 ## Requirements
 
 - Node.js 16+ (18+ for Playwright adapter)
@@ -191,6 +199,7 @@ const results = await parallelResearch([
 - `@testmuai/browser-cloud` npm package
 
 ---
+
 
 ## Contributing
 
@@ -205,6 +214,27 @@ Keep `browser-cloud/SKILL.md` under 500 lines. Every addition should remove some
 
 ---
 
+
 ## License
 
 MIT
+
+
+## 🚀 [LambdaTest is Now TestMu AI](https://www.testmuai.com/lambdatest-is-now-testmuai/)
+
+👋 Welcome to TestMu AI, the next evolution of LambdaTest. As of January 2026, LambdaTest has officially rebranded to TestMu AI. We have evolved from a cross-browser testing cloud into a unified, AI-native quality engineering platform designed for the modern DevOps era.
+
+Whether you have been part of the LambdaTest community for years or are just discovering TestMu AI, our mission remains the same: to help you ship faster with high-scale test execution, autonomous testing, and deep quality analytics.
+
+**🔄 Our Rebrand Journey**
+
+We chose the name TestMu AI to reflect our shift towards intelligent, autonomous testing. While our identity has changed, our core technology and commitment to the testing community stay the same.
+
+**✨ Specialties**
+
+- 🤖 AI-Native Test Execution (Formerly LambdaTest)
+- ⚡ Autonomous Test Automation
+- 🌐 Cross-Browser & Mobile Testing
+- 📊 Unified Quality Intelligence
+
+👉 Find [LambdaTest's New Home](https://www.testmuai.com/).
