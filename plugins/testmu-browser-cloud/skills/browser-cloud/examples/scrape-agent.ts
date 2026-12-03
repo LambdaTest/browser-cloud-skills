@@ -1,7 +1,6 @@
 // scrape-agent.ts
 // Standalone agent that scrapes multiple URLs and returns structured content.
 // Run from repo root: npm run example:scrape
-// Or: npx ts-node browser-cloud/examples/scrape-agent.ts
 // Requires: LT_USERNAME and LT_ACCESS_KEY in .env
 
 import { Browser } from '@testmuai/browser-cloud';

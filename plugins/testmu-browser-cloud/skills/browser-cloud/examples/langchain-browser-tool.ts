@@ -1,7 +1,6 @@
 // langchain-browser-tool.ts
 // Drop-in LangChain Tools for any agent chain. Works with gpt-4o, claude, and any LLM.
 // Run from repo root: npm run example:langchain
-// Or: npx ts-node browser-cloud/examples/langchain-browser-tool.ts
 // Requires: LT_USERNAME, LT_ACCESS_KEY, OPENAI_API_KEY in .env
 //
 // Exports three tool variants:
@@ -14,7 +13,7 @@ import { Tool } from 'langchain/tools';
 import { ChatOpenAI } from '@langchain/openai';
 import { AgentExecutor, createOpenAIFunctionsAgent } from 'langchain/agents';
 import { ChatPromptTemplate, MessagesPlaceholder } from '@langchain/core/prompts';
-import { Browser } from '@testmuai/browser-cloud';
+import { Browser, ScreenshotResponse } from '@testmuai/browser-cloud';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
@@ -123,7 +122,7 @@ export class BrowserCloudMultiAction extends Tool {
 
     if (action === 'screenshot') {
       try {
-        const result = await client.screenshot({ url, fullPage: true });
+        const result = (await client.screenshot({ url, fullPage: true })) as ScreenshotResponse;
         return `Screenshot captured: ${result.width}x${result.height}px`;
       } catch (err) {
         return `Screenshot failed: ${String(err)}`;

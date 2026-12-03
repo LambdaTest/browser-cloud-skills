@@ -57,7 +57,7 @@ export const browserCloudTools = [
 ## Tool Handlers
 
 ```typescript
-import { Browser } from '@testmuai/browser-cloud';
+import { Browser, ScreenshotResponse } from '@testmuai/browser-cloud';
 import fs from 'fs';
 
 const client = new Browser();
@@ -82,7 +82,7 @@ export async function handleToolCall(
 
   if (toolName === 'screenshot_url') {
     try {
-      const result = await client.screenshot({ url: args.url, fullPage: true });
+      const result = (await client.screenshot({ url: args.url, fullPage: true })) as ScreenshotResponse;
       if (args.save_path) fs.writeFileSync(args.save_path, result.data);
       return `Screenshot captured: ${result.width}x${result.height}px${args.save_path ? `. Saved to: ${args.save_path}` : ''}`;
     } catch (err) {

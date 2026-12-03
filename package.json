@@ -4,14 +4,14 @@
   "description": "Agent skill for TestMu AI Browser Cloud — generate production-ready browser automation code for any AI agent framework",
   "license": "MIT",
   "scripts": {
-    "example:scrape": "npx ts-node browser-cloud/examples/scrape-agent.ts",
-    "example:form": "npx ts-node browser-cloud/examples/form-fill-agent.ts",
-    "example:auth": "npx ts-node browser-cloud/examples/auth-persist-agent.ts",
-    "example:parallel": "npx ts-node browser-cloud/examples/parallel-research.ts",
-    "example:langchain": "npx ts-node browser-cloud/examples/langchain-browser-tool.ts"
+    "example:scrape": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/scrape-agent.ts",
+    "example:form": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/form-fill-agent.ts",
+    "example:auth": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/auth-persist-agent.ts",
+    "example:parallel": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/parallel-research.ts",
+    "example:langchain": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/langchain-browser-tool.ts"
   },
   "dependencies": {
-    "@testmuai/browser-cloud": "latest",
+    "@testmuai/browser-cloud": "^1.0.1",
     "dotenv": "^16.0.0"
   },
   "devDependencies": {
@@ -27,6 +27,6 @@
     "@anthropic-ai/sdk": "^0.36.0"
   },
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=18.0.0"
   }
 }

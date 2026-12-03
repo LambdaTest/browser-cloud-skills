@@ -103,7 +103,7 @@ const profiles = await client.profiles.listProfiles();
 console.log(profiles);
 
 // Delete (force re-login on next run)
-await client.profiles.deleteProfile(PROFILE_ID);
+await client.profiles.delete(PROFILE_ID);
 
 // Custom save directory (useful for CI/CD)
 client.profiles.setConfig({ profilesDir: '/tmp/agent-profiles' });

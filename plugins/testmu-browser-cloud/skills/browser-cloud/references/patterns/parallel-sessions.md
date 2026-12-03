@@ -107,7 +107,7 @@ console.log(`Watch live: ${details.sessionViewerUrl}`);
 
 ## Tips for Parallel Workloads
 
-- Set `randomizeUserAgent: true` and `randomizeViewport: true` — each session gets a different fingerprint automatically
+- Set `randomizeUserAgent: true` and `randomizeViewport: true` — each session gets a different user agent and viewport
 - Use `build` to group all parallel sessions under one build name in the dashboard
 - Use `name` to identify individual tasks — include the URL or task index
 - Add `SIGINT` handler — if the process is killed, `releaseAll()` prevents orphaned sessions

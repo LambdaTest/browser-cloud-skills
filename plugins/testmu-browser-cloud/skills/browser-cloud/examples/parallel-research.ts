@@ -1,7 +1,6 @@
 // parallel-research.ts
 // Agent that researches multiple URLs concurrently and synthesizes findings.
 // Run from repo root: npm run example:parallel
-// Or: npx ts-node browser-cloud/examples/parallel-research.ts
 
 import { Browser } from '@testmuai/browser-cloud';
 import * as dotenv from 'dotenv';

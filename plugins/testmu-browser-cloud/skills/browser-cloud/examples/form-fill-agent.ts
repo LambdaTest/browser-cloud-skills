@@ -1,8 +1,7 @@
 // form-fill-agent.ts
-// Agent that navigates to a page, fills a form with stealth, and extracts the result.
-// Demonstrates humanized interactions to avoid bot detection on form submissions.
+// Agent that navigates to a page, fills a form and extracts the result.
+// Demonstrates human-paced input (humanizeInteractions) on a public demo login form.
 // Run from repo root: npm run example:form
-// Or: npx ts-node browser-cloud/examples/form-fill-agent.ts
 
 import { Browser } from '@testmuai/browser-cloud';
 import * as dotenv from 'dotenv';
@@ -103,7 +102,7 @@ export async function fillAndSubmitForm(
   }
 }
 
-// Demo — using a public test form
+// Demo — the public practice login form at the-internet.herokuapp.com; these are its published demo credentials, not real ones
 async function main() {
   const result = await fillAndSubmitForm(
     'https://the-internet.herokuapp.com/login',

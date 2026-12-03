@@ -1,14 +1,14 @@
 # Pattern: Quick Actions
 
 Use when the agent needs content from a URL but does not interact beyond loading the page.
-No session management — SDK creates a temp browser, executes, cleans up automatically.
+No session management: without a `sessionId`, the SDK launches a temporary headless Chrome on the machine running the code (Chrome must be installed there), runs the action and closes it. To run the action in a TestMu AI cloud browser instead, pass the `sessionId` of a registered session page (see "Using Quick Actions with an Existing Session" below).
 
 ---
 
 ## Scrape
 
 ```typescript
-import { Browser } from '@testmuai/browser-cloud';
+import { Browser, ScreenshotResponse, PdfResponse } from '@testmuai/browser-cloud';
 
 const client = new Browser();
 
@@ -59,12 +59,12 @@ export interface ScreenshotResult {
 
 export async function screenshotUrl(url: string, outputPath?: string): Promise<ScreenshotResult> {
   try {
-    const result = await client.screenshot({
+    const result = (await client.screenshot({
       url,
       fullPage: true,
       format: 'png',
       delay: 1500,
-    });
+    })) as ScreenshotResponse;
     if (outputPath) fs.writeFileSync(outputPath, result.data);
     return { ...result, success: true };
   } catch (err) {
@@ -87,12 +87,12 @@ export interface PdfResult {
 
 export async function generatePdf(url: string, outputPath?: string): Promise<PdfResult> {
   try {
-    const result = await client.pdf({
+    const result = (await client.pdf({
       url,
       format: 'A4',
       printBackground: true,
       margin: { top: '1cm', right: '1cm', bottom: '1cm', left: '1cm' },
-    });
+    })) as PdfResponse;
     if (outputPath) fs.writeFileSync(outputPath, result.data);
     return { ...result, success: true };
   } catch (err) {
@@ -105,7 +105,7 @@ export async function generatePdf(url: string, outputPath?: string): Promise<Pdf
 
 ## Using Quick Actions with an Existing Session
 
-When the target page requires authentication or tunnel access, register the page first:
+To run Quick Actions in a cloud browser, or when the target page requires authentication or tunnel access, register the session page first:
 
 ```typescript
 const session = await client.sessions.create({ adapter: 'puppeteer', ... });

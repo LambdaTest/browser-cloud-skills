@@ -1,0 +1,27 @@
+{
+  "name": "testmu-browser-cloud",
+  "displayName": "TestMu AI Browser Cloud",
+  "version": "1.0.0",
+  "description": "TestMu AI Browser Cloud: Claude writes TypeScript that runs browser tasks for your AI agent in TestMu AI cloud browsers, using the @testmuai/browser-cloud SDK with Puppeteer, Playwright or Selenium. Skills only: no hooks, no MCP server, no bundled code that runs on install.",
+  "author": {
+    "name": "TestMu AI",
+    "email": "support@testmuai.com",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/browser-cloud-skills",
+  "repository": "https://github.com/LambdaTest/browser-cloud-skills",
+  "documentationUrl": "https://www.npmjs.com/package/@testmuai/browser-cloud",
+  "privacyPolicyUrl": "https://www.testmuai.com/legal/privacy/",
+  "termsOfServiceUrl": "https://www.testmuai.com/legal/terms-of-service/",
+  "supportUrl": "https://github.com/LambdaTest/browser-cloud-skills/issues",
+  "license": "MIT",
+  "keywords": [
+    "testmu-ai",
+    "browser-cloud",
+    "browser-automation",
+    "ai-agents",
+    "puppeteer",
+    "playwright",
+    "selenium"
+  ]
+}

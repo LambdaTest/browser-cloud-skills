@@ -2,14 +2,14 @@
   "compilerOptions": {
     "target": "ES2020",
     "module": "commonjs",
-    "lib": ["ES2020"],
+    "lib": ["ES2020", "DOM"],
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "outDir": "./dist",
-    "rootDir": "browser-cloud",
+    "rootDir": "plugins/testmu-browser-cloud/skills/browser-cloud",
     "resolveJsonModule": true
   },
-  "include": ["browser-cloud/examples/**/*"],
+  "include": ["plugins/testmu-browser-cloud/skills/browser-cloud/examples/**/*"],
   "exclude": ["node_modules", "dist"]
 }

@@ -17,7 +17,7 @@ With TestMu AI (Formerly LambdaTest), you can give any AI agent a real cloud bro
 
 ### Prerequisites
 
-- Node.js 16+ (18+ for Playwright adapter)
+- Node.js 18+
 - npm
 - A TestMu AI (Formerly LambdaTest) account with your username and access key
 
@@ -52,19 +52,28 @@ Install the Browser Cloud SDK:
 npm install @testmuai/browser-cloud
 ```
 
-### Run tests
+### Load the skill
 
-Load the skill into your AI tool:
+- **Claude Code:** install it as a plugin. See [`plugins/testmu-browser-cloud`](plugins/testmu-browser-cloud/README.md) for what it runs, sends and writes.
 
-- **Claude / Claude.ai (Projects):** Copy the contents of `browser-cloud/SKILL.md` into a Project instruction or system prompt.
-- **Cursor:** Add to `.cursor/rules/browser-cloud.mdc` or paste into Cursor Settings → Rules for AI.
-- **Any other LLM tool:** Paste `browser-cloud/SKILL.md` as a system prompt or instruction file.
+  ```
+  /plugin marketplace add LambdaTest/browser-cloud-skills
+  /plugin install testmu-browser-cloud@browser-cloud-skills
+  ```
+
+- **Claude.ai (Projects):** copy the contents of `plugins/testmu-browser-cloud/skills/browser-cloud/SKILL.md` into a Project instruction or system prompt.
+- **Cursor:** add it to `.cursor/rules/browser-cloud.mdc` or paste it into Cursor Settings → Rules for AI.
+- **Any other LLM tool:** paste `plugins/testmu-browser-cloud/skills/browser-cloud/SKILL.md` as a system prompt or instruction file.
 
 Then ask your agent to build browser automation:
 
 ```
-Write me an agent that scrapes competitor pricing from three URLs in parallel
+Write me an agent that reads three pages of our docs site in parallel
 ```
+
+### Run the examples
+
+The examples are in `plugins/testmu-browser-cloud/skills/browser-cloud/examples/`. After `npm install` and setting your credentials, run one with `npm run example:scrape`, `example:form`, `example:auth`, `example:parallel` or `example:langchain`.
 
 View results on your TestMu AI dashboard.
 

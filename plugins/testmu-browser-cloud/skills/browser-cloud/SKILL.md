@@ -1,10 +1,8 @@
 ---
 name: browser-cloud
 description: |
-  browser-cloud — agent skill for TestMu AI Browser Cloud. Generates production-ready TypeScript code to spin up cloud browser sessions, connect via Puppeteer/Playwright/Selenium, and run agent workflows — with stealth, auth persistence, file transfer, tunnel access, and full observability baked in.
-  Trigger on: "use browser cloud", "browser agent", "scrape with cloud browser", "automate browser for agent", "cloud puppeteer", "cloud playwright", "headless cloud", "spin up browser session", "TestMu browser", "browser cloud session", "web scraping agent", "fill form with agent", "screenshot from cloud", "PDF from cloud", "browser automation agent", "agent browser task", or any request to connect an AI agent to the web via a real browser.
-  Agent-agnostic: works with LangChain, CrewAI, AutoGen, raw LLM tool calls, and custom agent loops.
-category: browser-cloud
+  Writes TypeScript that gives an AI agent a TestMu AI Browser Cloud browser: it creates a cloud browser session with the @testmuai/browser-cloud SDK, connects Puppeteer, Playwright or Selenium, runs the task (scrape, screenshot, PDF, form fill, login reuse, file transfer, or localhost through a tunnel) and releases the session. It can wrap the task as a LangChain, CrewAI, OpenAI or Anthropic tool, or as a standalone function.
+  Use when the user asks for TestMu AI or LambdaTest Browser Cloud, a cloud browser session, cloud Puppeteer or Playwright for an agent, or a browser tool for an AI agent that should run in the cloud instead of a local Chrome.
 license: MIT
 metadata:
   author: TestMu AI
@@ -13,7 +11,7 @@ metadata:
 
 # browser-cloud
 
-You write production-grade TypeScript code that connects AI agents to the real web using TestMu AI Browser Cloud. No local Chrome required. Agents get real, stealth-patched, observable cloud browsers on demand.
+You write production-grade TypeScript code that connects AI agents to the real web using TestMu AI Browser Cloud. Sessions run in TestMu AI's cloud, so they need no local Chrome. Agents get real, observable cloud browsers on demand.
 
 ---
 
@@ -39,7 +37,7 @@ Extract these before writing code:
 | **Adapter preference** | Puppeteer (default), Playwright, or Selenium |
 | **Auth needed** | Does the target site require login? Reuse session? |
 | **Local access** | Does the agent need localhost or internal URLs? → tunnel |
-| **Stealth needed** | Is the target behind bot detection? |
+| **Browser profile options** | Did the user ask for a varied user agent, viewport or human-paced input on a site they own or may automate? |
 | **Scale** | Single run vs. repeated cron vs. parallel agents |
 
 **If the user does not specify adapter:** default to Puppeteer.
@@ -75,7 +73,8 @@ Read the task and match it to one of these patterns. Each has a reference implem
 4. **Set explicit timeout.** Default is 5 min. Agent workflows often need 10–30 min: `timeout: 1800000`.
 5. **Return structured data.** Agent tools must return typed objects, not raw strings. Define an interface.
 6. **Export the function.** All agent tools should be exportable, not just top-level scripts.
-7. **Install the SDK if the project does not have it.** Before writing or running Browser Cloud code in the user's repo, check `package.json`: if `@testmuai/browser-cloud` is missing from `dependencies` or `devDependencies`, install it using the project's package manager (detect via lockfile: `pnpm-lock.yaml` → `pnpm add @testmuai/browser-cloud`, `yarn.lock` → `yarn add @testmuai/browser-cloud`, else `npm i @testmuai/browser-cloud`). If there is no `package.json` in the workspace, run `npm init -y` then `npm i @testmuai/browser-cloud` in the intended project root, or add the dependency in the manifest the user is using. Do not skip install when you have shell access and the dependency is absent.
+7. **Install the SDK only with the user's OK.** Before writing Browser Cloud code in the user's project, check `package.json` for `@testmuai/browser-cloud` in `dependencies` or `devDependencies`. If it is missing, tell the user the install command for their package manager (`pnpm add @testmuai/browser-cloud` with `pnpm-lock.yaml`, `yarn add @testmuai/browser-cloud` with `yarn.lock`, otherwise `npm install @testmuai/browser-cloud`) and run it only after they agree. If there is no `package.json`, ask the user where the project should live before creating one.
+8. **Automate only what the user may automate.** Target sites the user owns or has permission to automate, and follow each site's terms. Never write code that solves CAPTCHAs or gets around a site's bot protection, access controls or rate limits.
 
 ### Code template — base structure
 
@@ -95,10 +94,6 @@ export async function browserTask(input: string): Promise<BrowserTaskResult> {
   const session = await client.sessions.create({
     adapter: 'puppeteer',
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,
-      randomizeUserAgent: true,
-    },
     lambdatestOptions: {
       build: 'Agent: <TaskName>',
       name: input.slice(0, 80),
@@ -133,8 +128,8 @@ export async function browserTask(input: string): Promise<BrowserTaskResult> {
 
 Layer in only what the task actually needs. Do not add capabilities the task does not require.
 
-### Stealth (bot detection avoidance)
-Add when: target site has Cloudflare, bot.sannysoft.com-style checks, or blocks headless browsers.
+### Browser profile options (`stealthConfig`)
+Add only when the user asks for it, on a site they own or may automate, for example their own staging site that serves different pages to headless user agents. Do not use these options to get around a site's bot protection, CAPTCHAs, rate limits or terms (rule 8).
 ```typescript
 stealthConfig: {
   humanizeInteractions: true,  // random delays on click/type
@@ -204,8 +199,8 @@ class BrowserCloudTool extends Tool {
 }
 ```
 
-### CrewAI (Python — call SDK via subprocess or API when REST is available)
-See `references/integrations/crewai.md` for the wrapper pattern using the planned REST API or a Node.js subprocess bridge.
+### CrewAI (Python — call the SDK through a Node.js subprocess)
+See `references/integrations/crewai.md` for the wrapper pattern using a Node.js subprocess bridge.
 
 ### OpenAI function calling
 See `references/integrations/openai-functions.md` for the function definition schema and handler.
@@ -219,10 +214,9 @@ The exported function works directly — call it from any async context, pass th
 
 | Scenario | Use |
 |----------|-----|
-| Most agent use cases | **Puppeteer** — best stealth, simplest return type (`Browser`) |
+| Most agent use cases | **Puppeteer** — simplest return type (`Browser`) |
 | Complex form interaction, auto-waiting | **Playwright** — `page.fill()`, built-in waits, returns `{browser, context, page}` |
 | Existing Selenium test suite | **Selenium** — connects to TestMu hub via HTTP/WebDriver |
-| Node.js < 18 | **Puppeteer or Selenium** — Playwright requires Node 18+ |
 
 ---
 
@@ -234,16 +228,16 @@ For one-off operations where the agent does not interact beyond data extraction:
 // Scrape — format options: 'html' | 'text' | 'markdown' | 'readability'
 const scraped = await client.scrape({ url, format: 'markdown', waitFor: '#content' });
 
-// Screenshot
-const shot = await client.screenshot({ url, fullPage: true, format: 'png' });
+// Screenshot (import { ScreenshotResponse, PdfResponse } from '@testmuai/browser-cloud')
+const shot = (await client.screenshot({ url, fullPage: true, format: 'png' })) as ScreenshotResponse;
 fs.writeFileSync('out.png', shot.data);
 
 // PDF
-const pdf = await client.pdf({ url, format: 'A4', printBackground: true });
+const pdf = (await client.pdf({ url, format: 'A4', printBackground: true })) as PdfResponse;
 fs.writeFileSync('out.pdf', pdf.data);
 ```
 
-Quick Actions spin up a temporary headless browser, execute, and clean up automatically.
+Without a `sessionId`, a Quick Action launches a temporary headless Chrome **on the machine that runs the code** (Chrome must be installed there) and closes it afterwards. To run it in a cloud browser instead, create a session, register its page with `client.quick.registerSessionPage(session.id, page)` and pass `sessionId` (see `references/patterns/quick-actions.md`). Tell the user which of the two the code does.
 
 ---
 
@@ -251,13 +245,13 @@ Quick Actions spin up a temporary headless browser, execute, and clean up automa
 
 Before finalizing any code output, verify:
 
-- [ ] `@testmuai/browser-cloud` is listed in `package.json` or was installed in this session when it was missing
+- [ ] `@testmuai/browser-cloud` is listed in `package.json`, or the user has the install command and agreed before it ran
 - [ ] Credentials come from `process.env.LT_USERNAME` and `process.env.LT_ACCESS_KEY`
 - [ ] `try/finally` wraps all browser work with `client.sessions.release(session.id)` in finally
 - [ ] `build` and `name` set in `lambdatestOptions`
 - [ ] `timeout` set explicitly (not relying on 5-min default for agent workflows)
 - [ ] Function is exported and accepts typed input, returns typed output
-- [ ] Stealth config included if the target site is likely to block headless browsers
+- [ ] `stealthConfig` only if the user asked for it, on a site they own or may automate
 - [ ] `SIGINT` handler added if the script manages multiple sessions or runs as a long-lived process
 - [ ] `.env` file setup instructions included in comments or a README block
 
@@ -279,7 +273,7 @@ references/
     openai-functions.md     — OpenAI and Anthropic function calling definition
 examples/
   scrape-agent.ts           — standalone scraping agent
-  form-fill-agent.ts        — form interaction with stealth
+  form-fill-agent.ts        — form interaction with human-paced input
   auth-persist-agent.ts     — login + profile persistence
   parallel-research.ts      — parallel scraping across multiple URLs
   langchain-browser-tool.ts — LangChain tools: scrape, screenshot, multi-action, structured
@@ -289,11 +283,11 @@ examples/
 
 ## Environment Setup (always include in output)
 
-If the user's project already declares `@testmuai/browser-cloud`, skip reinstall unless they ask to upgrade. Otherwise install per **non-negotiable rule 7** above, then document the command you used.
+If the user's project already declares `@testmuai/browser-cloud`, skip reinstall unless they ask to upgrade. Otherwise follow **non-negotiable rule 7** above: give the install command and run it only after the user agrees.
 
 ```bash
 npm i @testmuai/browser-cloud
-# Node.js 16+ required. Playwright adapter requires Node 18+.
+# Node.js 18+ required.
 ```
 
 ```
@@ -304,4 +298,4 @@ LT_ACCESS_KEY=your_testmuai_access_key
 
 Credentials: [TestMu AI](https://testmuai.com/) → sign in → **Account Settings** (same username/access key pair as for Browser Cloud / automation).
 
-Session logs: After each run, video, console, and network capture appear in your TestMu AI automation session history (open the dashboard from [testmuai.com](https://testmuai.com/) after sign-in).
+Session logs: After each run, the video and console log (and the network log, if the code turns it on) appear in your TestMu AI automation session history (open the dashboard from [testmuai.com](https://testmuai.com/) after sign-in).
