@@ -1,7 +1,7 @@
 {
   "name": "testmu-browser-cloud",
   "displayName": "TestMu AI Browser Cloud",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TestMu AI Browser Cloud: Claude writes TypeScript that runs browser tasks for your AI agent in TestMu AI cloud browsers, using the @testmuai/browser-cloud SDK with Puppeteer, Playwright or Selenium. Skills only: no hooks, no MCP server, no bundled code that runs on install.",
   "author": {
     "name": "TestMu AI",
