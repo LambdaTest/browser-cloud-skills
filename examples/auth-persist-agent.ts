@@ -25,10 +25,6 @@ export async function fetchDashboard(dashboardUrl: string): Promise<DashboardDat
     adapter: 'puppeteer',
     profileId: PROFILE_ID,       // loads saved cookies on connect, saves on browser.close()
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,  // important for login flows
-      randomizeUserAgent: true,
-    },
     lambdatestOptions: {
       build: 'Auth Persist Agent',
       name: `Dashboard: ${dashboardUrl.slice(0, 50)}`,

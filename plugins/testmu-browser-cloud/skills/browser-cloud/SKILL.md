@@ -56,7 +56,7 @@ Read the task and match it to one of these patterns. Each has a reference implem
 | **Auth + Profile** | Login once, reuse session across runs (cron / serverless) | `references/patterns/auth-profile.md` |
 | **Parallel Sessions** | Multiple agents / tasks running simultaneously | `references/patterns/parallel-sessions.md` |
 | **Tunnel + Localhost** | Agent must reach local dev server, staging, or VPN URLs | `references/patterns/tunnel.md` |
-| **LangChain Tool** | Wrap browser actions as LangChain Tool for agent chain | `examples/langchain-browser-tool.ts` |
+| **LangChain Tool** | Wrap browser actions as LangChain Tool for agent chain | `references/integrations/langchain.md` |
 | **CrewAI Tool** | Wrap as CrewAI BaseTool for crew workflows | `references/integrations/crewai.md` |
 | **OpenAI Function** | Define as function_call / tool for GPT-4 agent loops | `references/integrations/openai-functions.md` |
 | **File Upload/Download** | Agent needs to upload docs or download reports from cloud browser | `references/patterns/files.md` |
@@ -270,13 +270,8 @@ references/
     files.md                — upload/download between agent and cloud browser
   integrations/
     crewai.md               — CrewAI BaseTool wrapper (Python + subprocess bridge)
+    langchain.md            — LangChain scrape and screenshot tools in cloud sessions, plus agent setup
     openai-functions.md     — OpenAI and Anthropic function calling definition
-examples/
-  scrape-agent.ts           — standalone scraping agent
-  form-fill-agent.ts        — form interaction with human-paced input
-  auth-persist-agent.ts     — login + profile persistence
-  parallel-research.ts      — parallel scraping across multiple URLs
-  langchain-browser-tool.ts — LangChain tools: scrape, screenshot, multi-action, structured
 ```
 
 ---

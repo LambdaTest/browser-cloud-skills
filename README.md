@@ -73,7 +73,7 @@ Write me an agent that reads three pages of our docs site in parallel
 
 ### Run the examples
 
-The examples are in `plugins/testmu-browser-cloud/skills/browser-cloud/examples/`. After `npm install` and setting your credentials, run one with `npm run example:scrape`, `example:form`, `example:auth`, `example:parallel` or `example:langchain`.
+The examples are in [`examples/`](examples/). They are not part of the Claude Code plugin. After `npm install` and setting your credentials, run one with `npm run example:scrape`, `example:form`, `example:auth`, `example:parallel` or `example:langchain`.
 
 View results on your TestMu AI dashboard.
 

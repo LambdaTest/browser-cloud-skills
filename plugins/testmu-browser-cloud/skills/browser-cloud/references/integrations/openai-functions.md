@@ -1,6 +1,6 @@
 # Integration: OpenAI Function Calling / Tool Use
 
-Use TestMu AI Browser Cloud as a tool in any OpenAI-compatible agent loop (GPT-4o, GPT-4-turbo, or any model supporting function calling). Pair these definitions with the **browser-cloud** skill (`SKILL.md`) so the model follows the right session, stealth, and cleanup patterns.
+Use TestMu AI Browser Cloud as a tool in any OpenAI-compatible agent loop (GPT-4o, GPT-4-turbo, or any model supporting function calling). Pair these definitions with the **browser-cloud** skill (`SKILL.md`) so the model follows the right session and cleanup patterns.
 
 ---
 
@@ -12,7 +12,7 @@ export const browserCloudTools = [
     type: 'function' as const,
     function: {
       name: 'browse_url',
-      description: 'Visit a URL with a real cloud browser and return the page content as markdown. Use for any task that requires reading a live webpage, JavaScript-rendered content, or pages behind bot detection.',
+      description: 'Visit a URL in a TestMu AI cloud browser and return the page content as markdown. Use for any task that requires reading a live webpage or JavaScript-rendered content.',
       parameters: {
         type: 'object',
         properties: {
@@ -62,18 +62,50 @@ import fs from 'fs';
 
 const client = new Browser();
 
+// Opens a cloud browser session, runs one quick action on it and always releases it.
+// Quick actions need the sessionId: without it they launch a local Chrome instead.
+async function inCloudSession<T>(name: string, action: (sessionId: string) => Promise<T>): Promise<T> {
+  const session = await client.sessions.create({
+    adapter: 'puppeteer',
+    timeout: 900000,
+    lambdatestOptions: {
+      build: 'Agent Tools',
+      name: name.slice(0, 80),
+      'LT:Options': {
+        username: process.env.LT_USERNAME!,
+        accessKey: process.env.LT_ACCESS_KEY!,
+        video: true,
+        console: true,
+      },
+    },
+  });
+
+  try {
+    const browser = await client.puppeteer.connect(session);
+    client.quick.registerSessionPage(session.id, (await browser.pages())[0]);
+    const result = await action(session.id);
+    await browser.close();
+    return result;
+  } finally {
+    await client.sessions.release(session.id);
+  }
+}
+
 export async function handleToolCall(
   toolName: string,
   args: Record<string, string>
 ): Promise<string> {
   if (toolName === 'browse_url') {
     try {
-      const result = await client.scrape({
-        url: args.url,
-        format: (args.format as any) ?? 'markdown',
-        waitFor: args.wait_for,
-        delay: 2000,
-      });
+      const result = await inCloudSession(`browse_url: ${args.url}`, sessionId =>
+        client.scrape({
+          url: args.url,
+          format: (args.format as any) ?? 'markdown',
+          waitFor: args.wait_for,
+          delay: 2000,
+          sessionId,
+        })
+      );
       return `# ${result.title}\nURL: ${result.url}\n\n${result.content.slice(0, 12000)}`;
     } catch (err) {
       return `Error browsing ${args.url}: ${String(err)}`;
@@ -82,7 +114,9 @@ export async function handleToolCall(
 
   if (toolName === 'screenshot_url') {
     try {
-      const result = (await client.screenshot({ url: args.url, fullPage: true })) as ScreenshotResponse;
+      const result = (await inCloudSession(`screenshot_url: ${args.url}`, sessionId =>
+        client.screenshot({ url: args.url, fullPage: true, sessionId })
+      )) as ScreenshotResponse;
       if (args.save_path) fs.writeFileSync(args.save_path, result.data);
       return `Screenshot captured: ${result.width}x${result.height}px${args.save_path ? `. Saved to: ${args.save_path}` : ''}`;
     } catch (err) {
@@ -159,7 +193,7 @@ const anthropic = new Anthropic();
 const claudeTools: Anthropic.Tool[] = [
   {
     name: 'browse_url',
-    description: 'Visit a URL with a real cloud browser. Returns full page content as markdown.',
+    description: 'Visit a URL in a TestMu AI cloud browser. Returns full page content as markdown.',
     input_schema: {
       type: 'object' as const,
       properties: {

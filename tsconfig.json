@@ -7,9 +7,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "outDir": "./dist",
-    "rootDir": "plugins/testmu-browser-cloud/skills/browser-cloud",
+    "rootDir": "examples",
     "resolveJsonModule": true
   },
-  "include": ["plugins/testmu-browser-cloud/skills/browser-cloud/examples/**/*"],
+  "include": ["examples/**/*"],
   "exclude": ["node_modules", "dist"]
 }

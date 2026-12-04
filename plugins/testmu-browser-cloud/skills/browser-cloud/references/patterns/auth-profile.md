@@ -33,10 +33,6 @@ export async function runAuthenticatedTask(taskUrl: string): Promise<Authenticat
     adapter: 'puppeteer',
     profileId: PROFILE_ID,    // auto-load saved cookies on connect, auto-save on close
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,
-      randomizeUserAgent: true,
-    },
     lambdatestOptions: {
       build: 'Agent: Authenticated Session',
       name: `Task: ${taskUrl.slice(0, 60)}`,

@@ -28,11 +28,6 @@ export async function scrapeWithAgent(url: string): Promise<ScrapeResult> {
   const session = await client.sessions.create({
     adapter: 'puppeteer',
     timeout: 900000,
-    stealthConfig: {
-      humanizeInteractions: false,  // not needed for scraping
-      randomizeUserAgent: true,
-      randomizeViewport: true,
-    },
     lambdatestOptions: {
       build: 'Scrape Agent',
       name: `Scrape: ${url.slice(0, 60)}`,
@@ -91,7 +86,7 @@ export async function batchScrape(urls: string[], concurrency = 3): Promise<Scra
 async function main() {
   const urls = [
     'https://testmuai.com',
-    'https://news.ycombinator.com',
+    'https://example.com',
   ];
 
   const results = await batchScrape(urls);

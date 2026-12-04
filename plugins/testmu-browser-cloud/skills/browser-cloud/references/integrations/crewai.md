@@ -16,19 +16,52 @@ import { Browser, ScreenshotResponse } from '@testmuai/browser-cloud';
 
 const client = new Browser();
 
+// Opens a cloud browser session, runs one quick action on it and always releases it.
+// Quick actions need the sessionId: without it they launch a local Chrome instead.
+async function inCloudSession<T>(name: string, action: (sessionId: string) => Promise<T>): Promise<T> {
+  const session = await client.sessions.create({
+    adapter: 'puppeteer',
+    timeout: 900000,
+    lambdatestOptions: {
+      build: 'CrewAI Agent',
+      name: name.slice(0, 80),
+      'LT:Options': {
+        username: process.env.LT_USERNAME!,
+        accessKey: process.env.LT_ACCESS_KEY!,
+        video: true,
+        console: true,
+      },
+    },
+  });
+
+  try {
+    const browser = await client.puppeteer.connect(session);
+    client.quick.registerSessionPage(session.id, (await browser.pages())[0]);
+    const result = await action(session.id);
+    await browser.close();
+    return result;
+  } finally {
+    await client.sessions.release(session.id);
+  }
+}
+
 async function main() {
   const args = JSON.parse(process.argv[2]);
   const { action, url, format = 'markdown' } = args;
 
   try {
     if (action === 'scrape') {
-      const result = await client.scrape({ url, format, delay: 2000 });
+      const result = await inCloudSession(`scrape: ${url}`, sessionId =>
+        client.scrape({ url, format, delay: 2000, sessionId })
+      );
       console.log(JSON.stringify({ success: true, title: result.title, content: result.content.slice(0, 10000) }));
       return;
     }
 
     if (action === 'screenshot') {
-      const result = (await client.screenshot({ url, fullPage: true })) as ScreenshotResponse;
+      const result = (await inCloudSession(`screenshot: ${url}`, sessionId =>
+        client.screenshot({ url, fullPage: true, sessionId })
+      )) as ScreenshotResponse;
       console.log(JSON.stringify({ success: true, size: result.data.length, dimensions: `${result.width}x${result.height}` }));
       return;
     }
@@ -37,7 +70,6 @@ async function main() {
     const session = await client.sessions.create({
       adapter: 'puppeteer',
       timeout: 1800000,
-      stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },
       lambdatestOptions: {
         build: 'CrewAI Agent',
         name: `${action}: ${url.slice(0, 50)}`,

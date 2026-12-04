@@ -1,6 +1,6 @@
 // form-fill-agent.ts
 // Agent that navigates to a page, fills a form and extracts the result.
-// Demonstrates human-paced input (humanizeInteractions) on a public demo login form.
+// The demo uses the public practice login form at the-internet.herokuapp.com.
 // Run from repo root: npm run example:form
 
 import { Browser } from '@testmuai/browser-cloud';
@@ -34,11 +34,6 @@ export async function fillAndSubmitForm(
   const session = await client.sessions.create({
     adapter: 'playwright',         // Playwright for better form support (fill + auto-wait)
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,  // critical — randomizes click/type timing
-      randomizeUserAgent: true,
-      randomizeViewport: true,
-    },
     lambdatestOptions: {
       build: 'Form Fill Agent',
       name: `Form: ${formUrl.slice(0, 60)}`,

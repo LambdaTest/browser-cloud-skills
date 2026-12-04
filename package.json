@@ -4,11 +4,11 @@
   "description": "Agent skill for TestMu AI Browser Cloud — generate production-ready browser automation code for any AI agent framework",
   "license": "MIT",
   "scripts": {
-    "example:scrape": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/scrape-agent.ts",
-    "example:form": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/form-fill-agent.ts",
-    "example:auth": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/auth-persist-agent.ts",
-    "example:parallel": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/parallel-research.ts",
-    "example:langchain": "ts-node plugins/testmu-browser-cloud/skills/browser-cloud/examples/langchain-browser-tool.ts"
+    "example:scrape": "ts-node examples/scrape-agent.ts",
+    "example:form": "ts-node examples/form-fill-agent.ts",
+    "example:auth": "ts-node examples/auth-persist-agent.ts",
+    "example:parallel": "ts-node examples/parallel-research.ts",
+    "example:langchain": "ts-node examples/langchain-browser-tool.ts"
   },
   "dependencies": {
     "@testmuai/browser-cloud": "^1.0.1",
