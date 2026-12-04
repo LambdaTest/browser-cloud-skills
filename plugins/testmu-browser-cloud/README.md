@@ -23,6 +23,15 @@ In Claude Code:
 /plugin install testmu-browser-cloud@browser-cloud-skills
 ```
 
+In Codex, or the ChatGPT desktop app, install **TestMu AI Browser Cloud** from the plugin directory once it is listed, or add this repository as a marketplace:
+
+```
+codex plugin marketplace add LambdaTest/browser-cloud-skills
+codex plugin add testmu-browser-cloud@browser-cloud-skills
+```
+
+The skill reads your project and writes files on your machine, so in ChatGPT it works only in the desktop app (the listing shows **Desktop only**).
+
 ## What it runs
 
 The plugin itself runs nothing. The skill tells Claude to:

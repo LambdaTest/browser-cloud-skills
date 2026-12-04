@@ -1,0 +1,21 @@
+{
+  "name": "browser-cloud-skills",
+  "interface": {
+    "displayName": "TestMu AI Browser Cloud"
+  },
+  "plugins": [
+    {
+      "name": "testmu-browser-cloud",
+      "source": {
+        "source": "local",
+        "path": "./plugins/testmu-browser-cloud"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE",
+        "products": ["CODEX"]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

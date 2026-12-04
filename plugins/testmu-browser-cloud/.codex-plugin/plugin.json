@@ -1,0 +1,43 @@
+{
+  "name": "testmu-browser-cloud",
+  "version": "1.0.0",
+  "description": "TestMu AI Browser Cloud: your coding agent writes TypeScript that runs browser tasks for your AI agent in TestMu AI cloud browsers, using the @testmuai/browser-cloud SDK with Puppeteer, Playwright or Selenium. Skills only: no hooks, no MCP server, no bundled code.",
+  "author": {
+    "name": "TestMu AI",
+    "email": "support@testmuai.com",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/browser-cloud-skills",
+  "repository": "https://github.com/LambdaTest/browser-cloud-skills",
+  "license": "MIT",
+  "keywords": [
+    "testmu-ai",
+    "browser-cloud",
+    "browser-automation",
+    "ai-agents",
+    "puppeteer",
+    "playwright",
+    "selenium"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "TestMu AI Browser Cloud",
+    "shortDescription": "Cloud browsers for your agents",
+    "longDescription": "Give the AI agent you are building a real browser in TestMu AI's cloud. Ask for a browser task and the browser-cloud skill writes TypeScript with the @testmuai/browser-cloud SDK: it creates a cloud browser session, connects Puppeteer, Playwright or Selenium, runs the task (read a page, screenshot, PDF, form fill, login reuse, file transfer, or localhost through a tunnel) and releases the session. It can wrap the task as a LangChain, CrewAI, OpenAI or Anthropic tool. It installs the SDK only after you agree, and writes code only for sites you own or may automate. Requires a TestMu AI account.",
+    "developerName": "TestMu AI",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://www.testmuai.com/browser-cloud/",
+    "supportURL": "https://github.com/LambdaTest/browser-cloud-skills/issues",
+    "privacyPolicyURL": "https://www.testmuai.com/legal/privacy/",
+    "termsOfServiceURL": "https://www.testmuai.com/legal/terms-of-service/",
+    "defaultPrompt": [
+      "Give my agent a tool that reads a page as markdown in a cloud browser",
+      "Let my agent check our app on localhost:3000 from a cloud browser",
+      "Keep my agent's login to our staging dashboard between runs"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
