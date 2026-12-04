@@ -1,7 +1,6 @@
 // parallel-research.ts
 // Agent that researches multiple URLs concurrently and synthesizes findings.
 // Run from repo root: npm run example:parallel
-// Or: npx ts-node browser-cloud/examples/parallel-research.ts
 
 import { Browser } from '@testmuai/browser-cloud';
 import * as dotenv from 'dotenv';
@@ -32,10 +31,6 @@ async function researchUrl(url: string, index: number): Promise<ResearchResult> 
   const session = await client.sessions.create({
     adapter: 'puppeteer',
     timeout: 900000,
-    stealthConfig: {
-      randomizeUserAgent: true,
-      randomizeViewport: true,
-    },
     lambdatestOptions: {
       build: 'Parallel Research Agent',
       name: `Research ${index + 1}: ${url.slice(8, 50)}`,
@@ -107,13 +102,13 @@ export async function parallelResearch(
 
 // Demo
 async function main() {
-  const competitorUrls = [
-    'https://testmuai.com',
-    'https://browserless.io',
-    'https://www.browserstack.com',
+  const docsPages = [
+    'https://www.testmuai.com/support/docs/',
+    'https://www.testmuai.com/support/docs/local-testing-for-windows/',
+    'https://www.testmuai.com/support/docs/local-testing-for-macos/',
   ];
 
-  const results = await parallelResearch(competitorUrls, 3);
+  const results = await parallelResearch(docsPages, 3);
 
   for (const r of results) {
     console.log(`\n── ${r.url} (${r.durationMs}ms) ──`);

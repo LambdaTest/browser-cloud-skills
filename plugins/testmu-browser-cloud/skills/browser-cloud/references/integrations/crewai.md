@@ -2,21 +2,48 @@
 
 Wrap TestMu AI Browser Cloud as a CrewAI BaseTool for use in crew-based multi-agent workflows. Use the **browser-cloud** skill (`SKILL.md`) for full session, tunnel, and auth-persistence guidance when generating the Node bridge or handlers.
 
-CrewAI is Python-based. The SDK is TypeScript. Two approaches:
-1. **Node.js subprocess bridge** — Python spawns a Node.js process that runs the browser task
-2. **REST API bridge** — when the TestMu Browser Cloud REST API ships, call it directly from Python
+CrewAI is Python-based and the SDK is TypeScript, so the tool runs the browser task in a Node.js subprocess. The bridge needs `@testmuai/browser-cloud`, `typescript` and `ts-node` installed in the project (`npm install @testmuai/browser-cloud` and `npm install --save-dev typescript ts-node`), with the user's OK (SKILL.md rule 7).
 
 ---
 
-## Approach 1: Node subprocess bridge (available now)
+## Node subprocess bridge
 
 ### Node.js bridge script (`browser_bridge.ts`)
 
 ```typescript
 // browser_bridge.ts — called by Python with JSON args, returns JSON result
-import { Browser } from '@testmuai/browser-cloud';
+import { Browser, ScreenshotResponse } from '@testmuai/browser-cloud';
 
 const client = new Browser();
+
+// Opens a cloud browser session, runs one quick action on it and always releases it.
+// Quick actions need the sessionId: without it they launch a local Chrome instead.
+async function inCloudSession<T>(name: string, action: (sessionId: string) => Promise<T>): Promise<T> {
+  const session = await client.sessions.create({
+    adapter: 'puppeteer',
+    timeout: 900000,
+    lambdatestOptions: {
+      build: 'CrewAI Agent',
+      name: name.slice(0, 80),
+      'LT:Options': {
+        username: process.env.LT_USERNAME!,
+        accessKey: process.env.LT_ACCESS_KEY!,
+        video: true,
+        console: true,
+      },
+    },
+  });
+
+  try {
+    const browser = await client.puppeteer.connect(session);
+    client.quick.registerSessionPage(session.id, (await browser.pages())[0]);
+    const result = await action(session.id);
+    await browser.close();
+    return result;
+  } finally {
+    await client.sessions.release(session.id);
+  }
+}
 
 async function main() {
   const args = JSON.parse(process.argv[2]);
@@ -24,13 +51,17 @@ async function main() {
 
   try {
     if (action === 'scrape') {
-      const result = await client.scrape({ url, format, delay: 2000 });
+      const result = await inCloudSession(`scrape: ${url}`, sessionId =>
+        client.scrape({ url, format, delay: 2000, sessionId })
+      );
       console.log(JSON.stringify({ success: true, title: result.title, content: result.content.slice(0, 10000) }));
       return;
     }
 
     if (action === 'screenshot') {
-      const result = await client.screenshot({ url, fullPage: true });
+      const result = (await inCloudSession(`screenshot: ${url}`, sessionId =>
+        client.screenshot({ url, fullPage: true, sessionId })
+      )) as ScreenshotResponse;
       console.log(JSON.stringify({ success: true, size: result.data.length, dimensions: `${result.width}x${result.height}` }));
       return;
     }
@@ -39,7 +70,6 @@ async function main() {
     const session = await client.sessions.create({
       adapter: 'puppeteer',
       timeout: 1800000,
-      stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },
       lambdatestOptions: {
         build: 'CrewAI Agent',
         name: `${action}: ${url.slice(0, 50)}`,
@@ -93,9 +123,9 @@ class BrowserInput(BaseModel):
 class BrowserCloudTool(BaseTool):
     name: str = "browser-cloud"
     description: str = (
-        "Visit any website using a real cloud browser with stealth mode. "
-        "Use for: reading live webpages, JavaScript-rendered content, pages behind "
-        "bot detection, screenshots. Input action + URL."
+        "Visit a website using a real TestMu AI cloud browser. "
+        "Use for: reading live webpages, JavaScript-rendered content and "
+        "screenshots. Input action + URL."
     )
     args_schema: type[BaseModel] = BrowserInput
 
@@ -104,7 +134,7 @@ class BrowserCloudTool(BaseTool):
         args = json.dumps({"action": action, "url": url, "format": format})
 
         result = subprocess.run(
-            ["npx", "ts-node", bridge_path, args],
+            ["node", "-r", "ts-node/register", bridge_path, args],  # ts-node from the project's node_modules
             capture_output=True,
             text=True,
             timeout=120,
@@ -147,29 +177,4 @@ research_task = Task(
 crew = Crew(agents=[researcher], tasks=[research_task], verbose=True)
 result = crew.kickoff()
 print(result)
-```
-
----
-
-## Approach 2: REST API bridge (when available)
-
-When the TestMu Browser Cloud REST API ships, replace the subprocess with a direct HTTP call:
-
-```python
-import httpx
-
-class BrowserCloudRestTool(BaseTool):
-    name: str = "browser-cloud-rest"
-    description: str = "Browse any URL using TestMu AI Browser Cloud REST API."
-    args_schema: type[BaseModel] = BrowserInput
-
-    def _run(self, action: str = "scrape", url: str = "", format: str = "markdown") -> str:
-        response = httpx.post(
-            "https://api.testmuai.com/v1/scrape",  # planned endpoint
-            json={"url": url, "format": format},
-            headers={"Authorization": f"Bearer {os.environ['LT_ACCESS_KEY']}"},
-            timeout=60
-        )
-        data = response.json()
-        return data.get("content", str(data))
 ```

@@ -33,10 +33,6 @@ export async function runAuthenticatedTask(taskUrl: string): Promise<Authenticat
     adapter: 'puppeteer',
     profileId: PROFILE_ID,    // auto-load saved cookies on connect, auto-save on close
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,
-      randomizeUserAgent: true,
-    },
     lambdatestOptions: {
       build: 'Agent: Authenticated Session',
       name: `Task: ${taskUrl.slice(0, 60)}`,
@@ -103,7 +99,7 @@ const profiles = await client.profiles.listProfiles();
 console.log(profiles);
 
 // Delete (force re-login on next run)
-await client.profiles.deleteProfile(PROFILE_ID);
+await client.profiles.delete(PROFILE_ID);
 
 // Custom save directory (useful for CI/CD)
 client.profiles.setConfig({ profilesDir: '/tmp/agent-profiles' });

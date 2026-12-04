@@ -2,7 +2,6 @@
 // Agent that logs in on first run, reuses the session on all subsequent runs.
 // Profile is saved to .profiles/myapp-login.json after first login.
 // Run from repo root: npm run example:auth
-// Or: npx ts-node browser-cloud/examples/auth-persist-agent.ts
 
 import { Browser } from '@testmuai/browser-cloud';
 import * as dotenv from 'dotenv';
@@ -26,10 +25,6 @@ export async function fetchDashboard(dashboardUrl: string): Promise<DashboardDat
     adapter: 'puppeteer',
     profileId: PROFILE_ID,       // loads saved cookies on connect, saves on browser.close()
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,  // important for login flows
-      randomizeUserAgent: true,
-    },
     lambdatestOptions: {
       build: 'Auth Persist Agent',
       name: `Dashboard: ${dashboardUrl.slice(0, 50)}`,

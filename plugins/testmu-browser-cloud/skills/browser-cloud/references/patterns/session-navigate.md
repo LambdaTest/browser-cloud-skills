@@ -22,11 +22,6 @@ export async function navigateAndExtract(url: string, taskDescription: string): 
   const session = await client.sessions.create({
     adapter: 'puppeteer',
     timeout: 1800000,
-    stealthConfig: {
-      humanizeInteractions: true,
-      randomizeUserAgent: true,
-      randomizeViewport: true,
-    },
     lambdatestOptions: {
       build: 'Agent: Navigation',
       name: taskDescription.slice(0, 80),
@@ -98,7 +93,6 @@ Use Playwright when you need `page.fill()` or built-in auto-waiting:
 const session = await client.sessions.create({
   adapter: 'playwright',
   timeout: 1800000,
-  stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },
   lambdatestOptions: { ... },
 });
 

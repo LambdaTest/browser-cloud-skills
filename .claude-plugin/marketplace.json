@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "browser-cloud-skills",
+  "description": "TestMu AI Browser Cloud skills for Claude Code",
+  "owner": { "name": "TestMu AI (formerly LambdaTest)" },
+  "plugins": [
+    {
+      "name": "testmu-browser-cloud",
+      "description": "Claude writes TypeScript that runs browser tasks for your AI agent in TestMu AI cloud browsers (Puppeteer, Playwright or Selenium). Skills only: no hooks, no MCP server.",
+      "category": "development",
+      "source": "./plugins/testmu-browser-cloud"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ dist/
 # browser cloud runtime artifacts
 .profiles/
 .files/
+downloads/
 test-output/
 
 # typescript build
