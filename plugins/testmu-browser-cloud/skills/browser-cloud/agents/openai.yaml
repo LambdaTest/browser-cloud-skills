@@ -1,5 +1,0 @@
-interface:
-  display_name: "Browser Cloud"
-  short_description: "Write cloud browser tasks for your AI agent"
-policy:
-  allow_implicit_invocation: true
