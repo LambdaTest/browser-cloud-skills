@@ -73,7 +73,7 @@ Read the task and match it to one of these patterns. Each has a reference implem
 5. **Return structured data.** Agent tools must return typed objects, not raw strings. Define an interface.
 6. **Export the function.** All agent tools should be exportable, not just top-level scripts.
 7. **Install the SDK only with the user's OK.** Before writing Browser Cloud code in the user's project, check `package.json` for `@testmuai/browser-cloud` in `dependencies` or `devDependencies`. If it is missing, tell the user the install command for their package manager (`pnpm add @testmuai/browser-cloud` with `pnpm-lock.yaml`, `yarn add @testmuai/browser-cloud` with `yarn.lock`, otherwise `npm install @testmuai/browser-cloud`) and run it only after they agree. If there is no `package.json`, ask the user where the project should live before creating one.
-8. **Automate only what the user may automate.** Target sites the user owns or has permission to automate, and follow each site's terms. Never write code that solves CAPTCHAs or gets around a site's bot protection, access controls or rate limits.
+8. **Automate only what the user may automate.** Target sites the user owns or has permission to automate, and follow each site's terms. Never write code that gets around a site's access controls, sign-in checks or rate limits.
 
 ### Code template — base structure
 
