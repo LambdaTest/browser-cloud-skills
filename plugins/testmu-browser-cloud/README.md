@@ -63,7 +63,7 @@ What TestMu AI does with this data is covered by its [privacy policy](https://ww
 
 ## Use it responsibly
 
-Automate only sites you own or have permission to automate, and follow each site's terms. The skill doesn't write code that solves CAPTCHAs or gets around a site's bot protection, access controls or rate limits.
+Automate only sites you own or have permission to automate, and follow each site's terms. The skill doesn't write code that gets around a site's access controls, sign-in checks or rate limits.
 
 ## Requirements
 
