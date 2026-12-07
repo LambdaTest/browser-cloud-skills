@@ -37,7 +37,6 @@ Extract these before writing code:
 | **Adapter preference** | Puppeteer (default), Playwright, or Selenium |
 | **Auth needed** | Does the target site require login? Reuse session? |
 | **Local access** | Does the agent need localhost or internal URLs? → tunnel |
-| **Browser profile options** | Did the user ask for a varied user agent, viewport or human-paced input on a site they own or may automate? |
 | **Scale** | Single run vs. repeated cron vs. parallel agents |
 
 **If the user does not specify adapter:** default to Puppeteer.
@@ -74,7 +73,7 @@ Read the task and match it to one of these patterns. Each has a reference implem
 5. **Return structured data.** Agent tools must return typed objects, not raw strings. Define an interface.
 6. **Export the function.** All agent tools should be exportable, not just top-level scripts.
 7. **Install the SDK only with the user's OK.** Before writing Browser Cloud code in the user's project, check `package.json` for `@testmuai/browser-cloud` in `dependencies` or `devDependencies`. If it is missing, tell the user the install command for their package manager (`pnpm add @testmuai/browser-cloud` with `pnpm-lock.yaml`, `yarn add @testmuai/browser-cloud` with `yarn.lock`, otherwise `npm install @testmuai/browser-cloud`) and run it only after they agree. If there is no `package.json`, ask the user where the project should live before creating one.
-8. **Automate only what the user may automate.** Target sites the user owns or has permission to automate, and follow each site's terms. Never write code that solves CAPTCHAs or gets around a site's bot protection, access controls or rate limits.
+8. **Automate only what the user may automate.** Target sites the user owns or has permission to automate, and follow each site's terms. Never write code that gets around a site's access controls, sign-in checks or rate limits.
 
 ### Code template — base structure
 
@@ -127,16 +126,6 @@ export async function browserTask(input: string): Promise<BrowserTaskResult> {
 ## Step 4 — Add the Right Capabilities
 
 Layer in only what the task actually needs. Do not add capabilities the task does not require.
-
-### Browser profile options (`stealthConfig`)
-Add only when the user asks for it, on a site they own or may automate, for example their own staging site that serves different pages to headless user agents. Do not use these options to get around a site's bot protection, CAPTCHAs, rate limits or terms (rule 8).
-```typescript
-stealthConfig: {
-  humanizeInteractions: true,  // random delays on click/type
-  randomizeUserAgent: true,    // pool of 7 real Chrome/Firefox UAs
-  randomizeViewport: true,     // ±20px jitter on viewport
-}
-```
 
 ### Auth persistence across runs
 Add when: agent logs in to a service and runs on a schedule or as serverless.
@@ -251,7 +240,6 @@ Before finalizing any code output, verify:
 - [ ] `build` and `name` set in `lambdatestOptions`
 - [ ] `timeout` set explicitly (not relying on 5-min default for agent workflows)
 - [ ] Function is exported and accepts typed input, returns typed output
-- [ ] `stealthConfig` only if the user asked for it, on a site they own or may automate
 - [ ] `SIGINT` handler added if the script manages multiple sessions or runs as a long-lived process
 - [ ] `.env` file setup instructions included in comments or a README block
 

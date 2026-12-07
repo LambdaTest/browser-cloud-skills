@@ -94,10 +94,6 @@ await client.tunnel.start({
   user: process.env.LT_USERNAME!,
   key: process.env.LT_ACCESS_KEY!,
   tunnelName: 'my-tunnel',
-  proxyHost: 'proxy.corp.internal',   // corporate proxy host
-  proxyPort: '8080',                   // corporate proxy port
-  proxyUser: process.env.PROXY_USER,  // proxy credentials
-  proxyPass: process.env.PROXY_PASS,
   logFile: '/tmp/tunnel.log',          // log output
 });
 ```
